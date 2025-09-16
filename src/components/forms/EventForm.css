@@ -1,0 +1,190 @@
+/* EventForm Styles - Following UI Design Principles */
+
+.event-form {
+  padding: 16px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.event-form__card {
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  background: var(--ion-color-step-50, #fafafa);
+}
+
+.event-form__title {
+  color: var(--ion-color-primary, #3880ff);
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  margin: 0;
+}
+
+/* Section Organization - Visual Hierarchy */
+.event-form__section {
+  margin: 24px 0;
+  border-radius: 12px;
+  background: var(--ion-background-color, #ffffff);
+  padding: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.event-form__section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ion-color-primary, #3880ff);
+  margin: 0 0 16px 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--ion-color-primary-tint, #4c8dff);
+}
+
+.event-form__section-title ion-icon {
+  font-size: 20px;
+}
+
+/* Form Items - Balance and Proportion */
+.event-form__item {
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  margin: 12px 0;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.event-form__item ion-label {
+  font-weight: 600;
+  color: var(--ion-color-medium, #92949c);
+}
+
+.event-form__item ion-input,
+.event-form__item ion-textarea,
+.event-form__item ion-select,
+.event-form__item ion-datetime {
+  --color: var(--ion-color-dark, #222428);
+  font-size: 16px;
+}
+
+/* Error States - Contrast for Accessibility */
+.event-form__item--error {
+  --border-color: var(--ion-color-danger, #eb445a);
+  --border-width: 2px;
+}
+
+.event-form__error {
+  color: var(--ion-color-danger, #eb445a);
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 4px;
+  padding-left: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.event-form__error::before {
+  content: '⚠️';
+  margin-right: 4px;
+}
+
+/* Photo Preview */
+.event-form__photo-preview {
+  margin: 16px 0;
+  text-align: center;
+}
+
+.event-form__photo-preview ion-img {
+  max-width: 100%;
+  max-height: 200px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Action Buttons - Rhythm and Spacing */
+.event-form__photo-actions,
+.event-form__location-actions {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+
+.event-form__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--ion-color-light, #f4f5f8);
+}
+
+/* Checkbox Items */
+.event-form__item ion-checkbox {
+  --size: 20px;
+  --border-radius: 4px;
+  --border-width: 2px;
+  --checkmark-width: 2px;
+}
+
+.event-form__item h3 {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ion-color-dark, #222428);
+}
+
+.event-form__item p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ion-color-medium, #92949c);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .event-form {
+    padding: 8px;
+  }
+  
+  .event-form__section {
+    margin: 16px 0;
+    padding: 12px;
+  }
+  
+  .event-form__photo-actions,
+  .event-form__location-actions {
+    flex-direction: column;
+  }
+  
+  .event-form__actions {
+    gap: 8px;
+  }
+}
+
+/* Accessibility Improvements */
+@media (prefers-reduced-motion: reduce) {
+  .event-form__card,
+  .event-form__item {
+    transition: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .event-form__card {
+    background: var(--ion-color-step-100, #1a1a1a);
+  }
+  
+  .event-form__section {
+    background: var(--ion-color-step-50, #0d0d0d);
+  }
+}
+
+/* Focus States for Keyboard Navigation */
+.event-form__item ion-input:focus-within,
+.event-form__item ion-textarea:focus-within,
+.event-form__item ion-select:focus-within {
+  --border-color: var(--ion-color-primary, #3880ff);
+  --border-width: 2px;
+}

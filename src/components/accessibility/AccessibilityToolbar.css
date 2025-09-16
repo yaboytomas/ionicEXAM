@@ -1,0 +1,254 @@
+/* AccessibilityToolbar Styles - WCAG Compliant */
+
+.accessibility-toolbar__skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: var(--ion-color-primary, #3880ff);
+  color: white;
+  padding: 8px 12px;
+  text-decoration: none;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 1001;
+  transition: top 0.3s ease;
+  cursor: pointer;
+}
+
+.accessibility-toolbar__skip-link:focus {
+  top: 6px;
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+.accessibility-toolbar__button {
+  position: fixed;
+  top: 70px;
+  right: 16px;
+  z-index: 1000;
+  --background: var(--ion-color-primary, #3880ff);
+  --color: white;
+  --border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --padding-start: 0;
+  --padding-end: 0;
+}
+
+.accessibility-toolbar__button:hover {
+  --background: var(--ion-color-primary-shade, #3171e0);
+  --box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.accessibility-toolbar__button:focus {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+
+.accessibility-toolbar__button ion-icon {
+  font-size: 24px;
+}
+
+/* Popover Content */
+.accessibility-toolbar__popover {
+  --width: 320px;
+  --max-width: 90vw;
+  --min-height: auto;
+  --max-height: 80vh;
+}
+
+.accessibility-toolbar__header {
+  padding: 16px 20px 8px 20px;
+  border-bottom: 1px solid var(--ion-color-light, #f4f5f8);
+  background: var(--ion-color-primary, #3880ff);
+  color: white;
+}
+
+.accessibility-toolbar__header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Font Controls */
+.accessibility-toolbar__font-controls {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  justify-content: space-between;
+  padding: 0 16px;
+}
+
+.accessibility-toolbar__font-controls ion-button {
+  flex: 1;
+  height: 36px;
+  font-weight: 600;
+}
+
+/* List Items */
+.accessibility-toolbar__popover ion-item {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --min-height: 48px;
+}
+
+.accessibility-toolbar__popover ion-item h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+  color: var(--ion-color-dark, #222428);
+}
+
+.accessibility-toolbar__popover ion-item h4 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 2px 0;
+  color: var(--ion-color-dark, #222428);
+}
+
+.accessibility-toolbar__popover ion-item p {
+  font-size: 14px;
+  margin: 0;
+  color: var(--ion-color-medium, #92949c);
+  line-height: 1.4;
+}
+
+.accessibility-toolbar__popover ion-icon {
+  color: var(--ion-color-primary, #3880ff);
+  font-size: 20px;
+}
+
+/* Keyboard Shortcuts */
+.accessibility-toolbar__shortcuts {
+  padding: 16px 20px;
+  border-top: 1px solid var(--ion-color-light, #f4f5f8);
+  background: var(--ion-color-step-50, #fafafa);
+}
+
+.accessibility-toolbar__shortcuts h4 {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ion-color-dark, #222428);
+}
+
+.accessibility-toolbar__shortcuts ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.accessibility-toolbar__shortcuts li {
+  padding: 4px 0;
+  font-size: 14px;
+  color: var(--ion-color-medium-shade, #808289);
+  display: flex;
+  align-items: center;
+}
+
+.accessibility-toolbar__shortcuts kbd {
+  background: var(--ion-color-light, #f4f5f8);
+  border: 1px solid var(--ion-color-medium-tint, #a2a4ab);
+  border-radius: 3px;
+  padding: 2px 6px;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ion-color-dark, #222428);
+  margin-right: 8px;
+  min-width: 24px;
+  text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .accessibility-toolbar__button {
+    right: 12px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .accessibility-toolbar__button ion-icon {
+    font-size: 20px;
+  }
+
+  .accessibility-toolbar__popover {
+    --width: 280px;
+  }
+
+  .accessibility-toolbar__header {
+    padding: 12px 16px 8px 16px;
+  }
+
+  .accessibility-toolbar__shortcuts {
+    padding: 12px 16px;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .accessibility-toolbar__button {
+    --background: #000000;
+    --color: #ffffff;
+  }
+
+  .accessibility-toolbar__header {
+    background: #000000;
+    border-bottom-color: #666666;
+  }
+
+  .accessibility-toolbar__shortcuts {
+    background: #ffffff;
+    border-top-color: #666666;
+  }
+
+  .accessibility-toolbar__shortcuts kbd {
+    background: #ffffff;
+    border-color: #000000;
+    color: #000000;
+  }
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  .accessibility-toolbar__header {
+    background: var(--ion-color-primary-shade, #3171e0);
+  }
+
+  .accessibility-toolbar__shortcuts {
+    background: var(--ion-color-step-100, #1a1a1a);
+    border-top-color: var(--ion-color-step-200, #333333);
+  }
+
+  .accessibility-toolbar__shortcuts kbd {
+    background: var(--ion-color-step-200, #333333);
+    border-color: var(--ion-color-step-400, #666666);
+    color: var(--ion-color-step-900, #e6e6e6);
+  }
+}
+
+/* Focus States */
+.accessibility-toolbar__popover ion-toggle:focus-within {
+  outline: 2px solid var(--ion-color-primary, #3880ff);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.accessibility-toolbar__font-controls ion-button:focus {
+  outline: 2px solid var(--ion-color-primary, #3880ff);
+  outline-offset: 2px;
+}
+
+/* Animation for Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .accessibility-toolbar__skip-link {
+    transition: none;
+  }
+
+  .accessibility-toolbar__button {
+    transition: none;
+  }
+}

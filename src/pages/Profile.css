@@ -1,0 +1,259 @@
+/* Profile Page Styles */
+
+.profile__container {
+  padding: 16px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Profile Header */
+.profile__header-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 16px;
+  margin-bottom: 24px;
+}
+
+.profile__header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 0;
+}
+
+.profile__avatar-container {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.profile__avatar {
+  width: 80px;
+  height: 80px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.profile__avatar ion-icon {
+  font-size: 40px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.profile__avatar-button {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  --background: rgba(255, 255, 255, 0.9);
+  --color: var(--ion-color-primary, #3880ff);
+  --border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  --box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.profile__header-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile__header-info h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  color: white;
+}
+
+.profile__header-info p {
+  font-size: 16px;
+  margin: 0 0 16px 0;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.profile__stats {
+  display: flex;
+  gap: 24px;
+}
+
+.profile__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile__stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+  line-height: 1;
+}
+
+.profile__stat-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+/* Cards */
+.profile__info-card,
+.profile__stats-card,
+.profile__actions-card {
+  margin-bottom: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.profile__card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.profile__card-header ion-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Form Items */
+.profile__info-card ion-item {
+  --border-radius: 8px;
+  margin: 8px 0;
+}
+
+.profile__info-card ion-icon {
+  color: var(--ion-color-primary, #3880ff);
+  margin-right: 8px;
+}
+
+.profile__edit-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ion-color-light, #f4f5f8);
+}
+
+/* Category Statistics */
+.profile__category-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.profile__category-chip {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* Quick Actions */
+.profile__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Loading State */
+.profile__loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  color: var(--ion-color-medium, #92949c);
+  font-size: 18px;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .profile__container {
+    padding: 8px;
+  }
+
+  .profile__header {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .profile__header-info {
+    width: 100%;
+  }
+
+  .profile__stats {
+    justify-content: center;
+  }
+
+  .profile__edit-actions {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 768px) {
+  .profile__avatar {
+    width: 64px;
+    height: 64px;
+  }
+
+  .profile__avatar ion-icon {
+    font-size: 32px;
+  }
+
+  .profile__avatar-button {
+    width: 28px;
+    height: 28px;
+  }
+
+  .profile__header-info h2 {
+    font-size: 20px;
+  }
+
+  .profile__stat-value {
+    font-size: 20px;
+  }
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  .profile__info-card,
+  .profile__stats-card,
+  .profile__actions-card {
+    background: var(--ion-color-step-50, #0d0d0d);
+  }
+}
+
+/* Accessibility */
+.profile__avatar-button:focus {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+/* Animation */
+.profile__header-card,
+.profile__info-card,
+.profile__stats-card,
+.profile__actions-card {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile__header-card,
+  .profile__info-card,
+  .profile__stats-card,
+  .profile__actions-card {
+    animation: none;
+  }
+}

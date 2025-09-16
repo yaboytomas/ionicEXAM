@@ -1,0 +1,251 @@
+/* Settings Page Styles */
+
+.settings__container {
+  padding: 16px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Settings Cards */
+.settings__card {
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.settings__card ion-card-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 16px 20px;
+}
+
+.settings__card ion-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.settings__card ion-card-title ion-icon {
+  font-size: 20px;
+}
+
+.settings__card ion-card-content {
+  padding: 0;
+}
+
+/* List Items */
+.settings__card ion-list {
+  background: transparent;
+}
+
+.settings__card ion-item {
+  --border-radius: 0;
+  --border-width: 0 0 1px 0;
+  --border-color: var(--ion-color-light, #f4f5f8);
+  --padding-start: 20px;
+  --padding-end: 20px;
+  --min-height: 56px;
+}
+
+.settings__card ion-item:last-child {
+  --border-width: 0;
+}
+
+.settings__card ion-item ion-icon {
+  color: var(--ion-color-primary, #3880ff);
+  margin-right: 8px;
+}
+
+.settings__card ion-item ion-label h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ion-color-dark, #222428);
+  margin: 0 0 4px 0;
+}
+
+.settings__card ion-item ion-label p {
+  font-size: 14px;
+  color: var(--ion-color-medium, #92949c);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Toggle Styles */
+.settings__card ion-toggle {
+  --handle-width: 20px;
+  --handle-height: 20px;
+  --handle-spacing: 2px;
+  --track-width: 44px;
+  --track-height: 24px;
+}
+
+/* Select Styles */
+.settings__card ion-select {
+  --placeholder-color: var(--ion-color-medium, #92949c);
+  min-width: 120px;
+}
+
+/* Range Styles */
+.settings__card ion-range {
+  --bar-background: var(--ion-color-light, #f4f5f8);
+  --bar-background-active: var(--ion-color-primary, #3880ff);
+  --knob-background: var(--ion-color-primary, #3880ff);
+  --knob-size: 20px;
+  --pin-background: var(--ion-color-primary, #3880ff);
+  --pin-color: white;
+  padding: 16px 0;
+}
+
+/* Note Styles */
+.settings__card ion-note {
+  font-size: 12px;
+  color: var(--ion-color-medium-shade, #808289);
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* Actions Section */
+.settings__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+/* Disabled Items */
+.settings__card ion-item[disabled] {
+  opacity: 0.5;
+}
+
+.settings__card ion-item[disabled] ion-toggle,
+.settings__card ion-item[disabled] ion-select,
+.settings__card ion-item[disabled] ion-range {
+  pointer-events: none;
+}
+
+/* Loading State */
+.settings__loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  color: var(--ion-color-medium, #92949c);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .settings__container {
+    padding: 8px;
+  }
+  
+  .settings__card {
+    margin-bottom: 16px;
+  }
+  
+  .settings__card ion-card-header {
+    padding: 12px 16px;
+  }
+  
+  .settings__card ion-card-title {
+    font-size: 16px;
+  }
+  
+  .settings__card ion-item {
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --min-height: 48px;
+  }
+  
+  .settings__actions {
+    padding: 12px;
+    gap: 8px;
+  }
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  .settings__card {
+    background: var(--ion-color-step-50, #0d0d0d);
+  }
+  
+  .settings__card ion-item {
+    --border-color: var(--ion-color-step-150, #2a2a2a);
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .settings__card {
+    border: 2px solid var(--ion-color-medium, #92949c);
+  }
+  
+  .settings__card ion-item {
+    --border-color: var(--ion-color-medium, #92949c);
+    --border-width: 0 0 1px 0;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .settings__card ion-toggle,
+  .settings__card ion-range {
+    transition: none;
+  }
+}
+
+/* Focus States for Accessibility */
+.settings__card ion-toggle:focus-within {
+  outline: 2px solid var(--ion-color-primary, #3880ff);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.settings__card ion-select:focus-within {
+  outline: 2px solid var(--ion-color-primary, #3880ff);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.settings__card ion-range:focus-within {
+  outline: 2px solid var(--ion-color-primary, #3880ff);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Animation */
+.settings__card {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.settings__card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.settings__card:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.settings__card:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings__card {
+    animation: none;
+  }
+}

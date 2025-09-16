@@ -1,0 +1,7 @@
+{
+  "name": "event-manager-ionic-react",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react"
+}
